@@ -15,6 +15,7 @@
  */
 package eu.prismacapacity.cryptoshred.cloud.aws;
 
+import static org.junit.Assert.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
@@ -43,7 +44,7 @@ import software.amazon.awssdk.services.dynamodb.model.*;
 class DynamoDBCryptoKeyRepositoryIntegrationTest {
   private static String TABLE_NAME = "foo";
 
-  CryptoEngine engine = new JDKCryptoEngine(CryptoInitializationVector.of("mysecret"));
+  CryptoEngine engine = new JDKCryptoEngine("mysecret", false);
   CryptoMetrics metrics = new CryptoMetrics.NOP();
 
   @Container
