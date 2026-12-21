@@ -57,9 +57,7 @@ class CryptoContainerTest {
 
   @Nested
   class WhenDecrypting {
-
-    @Nested
-    class DecryptionTest {
+    abstract class DecryptionTest {
 
       @Test
       void ignoresNullMetrics() {

@@ -16,6 +16,10 @@
 package eu.prismacapacity.cryptoshred.cloud.aws;
 
 import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import eu.prismacapacity.cryptoshred.cloud.aws.utils.TestIntegration;
 import eu.prismacapacity.cryptoshred.core.*;
@@ -85,7 +89,7 @@ class DynamoDBCryptoKeyRepositoryIntegrationTest {
     val uut = new DynamoDBCryptoKeyRepository(engine, client, metrics, TABLE_NAME);
     val result = uut.findKeyFor(subjectId, algorithm, size);
 
-    Assert.assertFalse(result.isPresent());
+    assertFalse(result.isPresent());
   }
 
   @TestIntegration
@@ -102,7 +106,7 @@ class DynamoDBCryptoKeyRepositoryIntegrationTest {
     val uut = new DynamoDBCryptoKeyRepository(engine, client, metrics, TABLE_NAME);
     val result = uut.findKeyFor(subjectId, algorithm, size);
 
-    Assert.assertTrue(result.isPresent());
+    assertTrue(result.isPresent());
     assertEquals(result.get().getBase64(), key.getBase64());
   }
 
@@ -118,7 +122,7 @@ class DynamoDBCryptoKeyRepositoryIntegrationTest {
     val createdKey = uut.getOrCreateKeyFor(subjectId, algorithm, size);
     val foundKey = uut.findKeyFor(subjectId, algorithm, size);
 
-    Assert.assertTrue(foundKey.isPresent());
+    assertTrue(foundKey.isPresent());
     assertEquals(createdKey, foundKey.get());
   }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env kotlin
 
-@file:DependsOn("io.github.typesafegithub:github-workflows-kt:3.5.0")
+@file:DependsOn("io.github.typesafegithub:github-workflows-kt:3.7.0")
 
 
 @file:Repository("https://repo.maven.apache.org/maven2/")
@@ -63,6 +63,9 @@ workflow(
 
     run(
       name = "Build with Maven",
+      env = mapOf(
+        "NVD_API_KEY" to "\${{ secrets.NVD_API_KEY }}"
+      ),
       command = "./mvnw -B clean install",
     )
   }
