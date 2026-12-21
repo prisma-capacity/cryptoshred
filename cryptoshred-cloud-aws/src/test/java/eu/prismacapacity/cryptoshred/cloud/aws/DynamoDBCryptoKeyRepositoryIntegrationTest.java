@@ -31,7 +31,6 @@ import java.util.HashMap;
 import java.util.UUID;
 import lombok.NonNull;
 import lombok.val;
-import org.junit.Assert;
 import org.junit.jupiter.api.BeforeAll;
 import org.testcontainers.containers.localstack.LocalStackContainer;
 import org.testcontainers.junit.jupiter.Container;
